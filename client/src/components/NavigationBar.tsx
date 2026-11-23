@@ -77,38 +77,63 @@ export function NavigationBar({ onFeedbackClick }: NavigationBarProps) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <div className="container mx-auto px-4 py-3 flex justify-between items-center">
-        {/* Pulsante Torna alla Home - Alto Sinistra */}
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => setLocation("/")}
-          className={`flex items-center gap-2 ${
-            isModern
-              ? 'text-gray-300 hover:text-green-400 hover:bg-green-500/10'
-              : 'text-gray-700 hover:text-pink-600 hover:bg-pink-50'
-          }`}
-        >
-          <Home className="w-4 h-4" />
-          <span className="font-medium hidden sm:inline">{t('nav.home')}</span>
-          <span className="font-medium sm:hidden">Home</span>
-        </Button>
+      <div className="container mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex justify-between items-center gap-2">
+        {/* Sezione Sinistra: Home, Trofei e Link FiguTrivia */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
+          {/* Pulsante Torna alla Home */}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setLocation("/")}
+            className={`flex items-center gap-1.5 px-2 sm:px-3 ${
+              isModern
+                ? 'text-gray-300 hover:text-green-400 hover:bg-green-500/10'
+                : 'text-gray-700 hover:text-pink-600 hover:bg-pink-50'
+            }`}
+          >
+            <Home className="w-4 h-4" />
+            <span className="font-medium hidden sm:inline">{t('nav.home')}</span>
+          </Button>
 
-        {/* Pulsante Trofei - accanto a Home */}
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => setLocation("/trofei")}
-          className={`flex items-center gap-2 ${
-            isModern
-              ? 'text-gray-300 hover:text-yellow-400 hover:bg-yellow-500/10'
-              : 'text-gray-700 hover:text-yellow-600 hover:bg-yellow-50'
-          }`}
-          title="Trofei"
-        >
-          <Trophy className="w-4 h-4" />
-          <span className="font-medium hidden sm:inline">{t('nav.trofei', 'Trofei')}</span>
-        </Button>
+          {/* Pulsante Trofei */}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setLocation("/trofei")}
+            className={`flex items-center gap-1.5 px-2 sm:px-3 ${
+              isModern
+                ? 'text-gray-300 hover:text-yellow-400 hover:bg-yellow-500/10'
+                : 'text-gray-700 hover:text-yellow-600 hover:bg-yellow-50'
+            }`}
+            title="Trofei"
+          >
+            <Trophy className="w-4 h-4" />
+            <span className="font-medium hidden sm:inline">{t('nav.trofei', 'Trofei')}</span>
+          </Button>
+
+          {/* Link a FiguTrivia con lo stile dell'album/sito FiguTrivia */}
+          <a
+            href="https://figutrivia.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Vai a FiguTrivia – Album Figurine Serie A"
+            className="group flex items-center gap-1.5 sm:gap-2 bg-amber-400 hover:bg-amber-300 text-black border-2 border-black px-2 sm:px-2.5 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] transition-all select-none"
+          >
+            {/* Mini icona con la forma del sito/figurina FT */}
+            <span className="w-5 h-6 bg-black text-amber-400 border border-black flex flex-col items-center justify-center font-display font-black text-[9px] leading-none shadow-[1px_1px_0px_0px_rgba(255,255,255,0.6)] flex-shrink-0">
+              <span>FT</span>
+              <span className="w-3.5 h-[2px] bg-amber-400 mt-0.5" />
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="font-display font-black uppercase text-xs sm:text-sm tracking-tight text-black">
+                FiguTrivia
+              </span>
+              <span className="hidden md:inline text-[9px] font-bold uppercase text-black/75 tracking-wider">
+                Album Figurine
+              </span>
+            </span>
+          </a>
+        </div>
 
         {/* Pulsanti a destra */}
         <div className="flex items-center gap-2">

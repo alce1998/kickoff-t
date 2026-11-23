@@ -95,19 +95,6 @@ export const ACHIEVEMENTS: Achievement[] = [
     ],
   },
 
-  // ─── CARTOLINE ────────────────────────────────────────────────────────────
-  {
-    id: "collezionista",
-    name: "Collezionista",
-    game: "cartoline",
-    icon: "🗺️",
-    tiers: [
-      { tier: 1, label: "Bronzo", description: "Completa almeno 1 pagina dell'album Cartoline", threshold: 1 },
-      { tier: 2, label: "Argento", description: "Completa almeno 3 pagine dell'album Cartoline", threshold: 3 },
-      { tier: 3, label: "Oro", description: "Completa tutte le pagine dell'album Cartoline", threshold: 6 },
-    ],
-  },
-
   // ─── AARONS-ZURKOWSKI ─────────────────────────────────────────────────────
   {
     id: "aarons-zurkowski",
@@ -168,7 +155,6 @@ export const ACHIEVEMENT_GAMES = [
   { id: "carriera", label: "Carriera" },
   { id: "link", label: "Link" },
   { id: "progressione", label: "Progressione" },
-  { id: "cartoline", label: "Cartoline" },
   { id: "aarons-zurkowski", label: "Aarons-Zurkowski" },
   { id: "dream-team", label: "Dream Team" },
   { id: "generale", label: "Generale" },

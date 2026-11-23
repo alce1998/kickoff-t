@@ -10,7 +10,7 @@ describe('achievements definitions', () => {
     const expectedIds = [
       'overthinker', 'scout', 'maratoneta', 'mercato-invernale',
       'mercato-estivo', 'progressione-master', 'dream-team-campione',
-      'collezionista', 'aarons-zurkowski', 'habitue', 'poliglotta',
+      'aarons-zurkowski', 'habitue', 'poliglotta',
     ];
     for (const id of expectedIds) {
       expect(ACHIEVEMENT_MAP.has(id), `Achievement ${id} should exist`).toBe(true);

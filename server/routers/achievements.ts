@@ -251,7 +251,7 @@ export const achievementsRouter = router({
       const db = await getDb();
       if (!db) return { newlyUnlocked: [] };
 
-      const validGames = ['formazioni', 'carriera', 'link', 'progressione', 'cartoline', 'aarons-zurkowski', 'dream-team', 'sfida'];
+      const validGames = ['formazioni', 'carriera', 'link', 'progressione', 'aarons-zurkowski', 'dream-team', 'sfida'];
       if (!validGames.includes(input.gameType)) return { newlyUnlocked: [] };
 
       const [stat] = await db

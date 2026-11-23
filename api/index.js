@@ -6,13 +6,8 @@ var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require
   if (typeof require !== "undefined") return require.apply(this, arguments);
   throw Error('Dynamic require of "' + x + '" is not supported');
 });
-var __esm = (fn, res, err) => function __init() {
-  if (err) throw err[0];
-  try {
-    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
-  } catch (e) {
-    throw err = [e], e;
-  }
+var __esm = (fn, res) => function __init() {
+  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
 };
 var __export = (target, all) => {
   for (var name in all)
@@ -512,7 +507,6 @@ var HttpError = class extends Error {
     this.statusCode = statusCode;
     this.name = "HttpError";
   }
-  statusCode;
 };
 var ForbiddenError = (msg) => new HttpError(403, msg);
 
@@ -535,7 +529,6 @@ var OAuthService = class {
       );
     }
   }
-  client;
   decodeState(state) {
     const redirectUri = atob(state);
     return redirectUri;
@@ -1588,7 +1581,7 @@ var IMAGE_MAP = {
   "08e8df24e49bb0ac": "https://upload.wikimedia.org/wikipedia/commons/3/34/Sa%C5%A1a_Luki%C4%87_with_a_fan_110502024_%28cropped%29.jpg",
   "48664de23141485b": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Lens_-_Torino_FC_%2802-08-2023%29_47_%28cropped%29.jpg",
   "d1d7cd8a91c96aa0": "https://upload.wikimedia.org/wikipedia/it/1/12/Antonino_Bernardini_-_Vicenza_Calcio_1999-2000.jpg",
-  "26f212dbf3d49b65": "https://upload.wikimedia.org/wikipedia/commons/2/21/Edgard_Alvarez_28.JPG",
+  "26f212dbf3d49b65": "/players/p_28006.jpg",
   "27e21e72c2801264": "https://upload.wikimedia.org/wikipedia/it/e/e4/Sean_Sogliano.jpg",
   "8aa6e7aecaf4c696": "https://upload.wikimedia.org/wikipedia/it/e/e4/Francesco_Pedone_-_AS_Bari_1993-94.jpg",
   "bedce551543a695c": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Valerio_Verre_of_AS_Roma_%28cropped%29.jpg",
@@ -2691,6 +2684,7 @@ function registerImageProxyRoutes(app2) {
           if (fs.existsSync(candidate)) {
             const ext = path.extname(candidate).toLowerCase();
             const mime = ext === ".png" ? "image/png" : ext === ".webp" ? "image/webp" : "image/jpeg";
+            res.setHeader("Access-Control-Allow-Origin", "*");
             res.setHeader("Content-Type", mime);
             res.send(fs.readFileSync(candidate));
             return;
@@ -2841,18 +2835,6 @@ var ACHIEVEMENTS = [
       { tier: 1, label: "Bronzo", description: "Entra nella classifica globale di Progressione in tutte le categorie" },
       { tier: 2, label: "Argento", description: "Entra nella classifica di Progressione in tutte le categorie sotto i 3:00", threshold: 180 },
       { tier: 3, label: "Oro", description: "Entra nella classifica di Progressione in tutte le categorie sotto i 2:00", threshold: 120 }
-    ]
-  },
-  // ─── CARTOLINE ────────────────────────────────────────────────────────────
-  {
-    id: "collezionista",
-    name: "Collezionista",
-    game: "cartoline",
-    icon: "\u{1F5FA}\uFE0F",
-    tiers: [
-      { tier: 1, label: "Bronzo", description: "Completa almeno 1 pagina dell'album Cartoline", threshold: 1 },
-      { tier: 2, label: "Argento", description: "Completa almeno 3 pagine dell'album Cartoline", threshold: 3 },
-      { tier: 3, label: "Oro", description: "Completa tutte le pagine dell'album Cartoline", threshold: 6 }
     ]
   },
   // ─── AARONS-ZURKOWSKI ─────────────────────────────────────────────────────
@@ -3069,7 +3051,7 @@ var achievementsRouter = router({
   recordGamePlayed: protectedProcedure.input(z.object({ gameType: z.string() })).mutation(async ({ ctx, input }) => {
     const db = await getDb();
     if (!db) return { newlyUnlocked: [] };
-    const validGames = ["formazioni", "carriera", "link", "progressione", "cartoline", "aarons-zurkowski", "dream-team", "sfida"];
+    const validGames = ["formazioni", "carriera", "link", "progressione", "aarons-zurkowski", "dream-team", "sfida"];
     if (!validGames.includes(input.gameType)) return { newlyUnlocked: [] };
     const [stat] = await db.select().from(userStats).where(eq2(userStats.userId, ctx.user.id));
     const gamesPlayed = JSON.parse(stat?.gamesPlayedSet || "[]");
