@@ -57,7 +57,7 @@ const { data: progressData } = trpc.cartoline.getProgress.useQuery(undefined, { 
 
   // Fetch player JSON
   useEffect(() => {
-    fetch("/data/figurine_players.json")
+    fetch("/data/figurine_players.json?v=anticheat3")
       .then((r) => r.json())
       .then((data: Player[]) => {
         const normalized = data.map((p) => ({ ...p, isGuessed: p.isGuessed ?? false }));

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef, useMemo } from "react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -370,6 +370,51 @@ export function FigurinePopup() {
   >([]);
   const [justSolved, setJustSolved] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const calciatoriGridRef = useRef<HTMLDivElement>(null);
+  const stadiGridRef = useRef<HTMLDivElement>(null);
+  const calciatoriScrollTopRef = useRef(0);
+  const stadiScrollTopRef = useRef(0);
+
+  // Ripristina la posizione di scorrimento della griglia quando si torna dal dettaglio
+  useLayoutEffect(() => {
+    if (!isOpen || selectedPlayer || selectedStadio) return;
+    const gridEl =
+      activeSection === "calciatori"
+        ? calciatoriGridRef.current
+        : stadiGridRef.current;
+    const savedTop =
+      activeSection === "calciatori"
+        ? calciatoriScrollTopRef.current
+        : stadiScrollTopRef.current;
+    if (!gridEl || savedTop <= 0) return;
+
+    gridEl.scrollTop = savedTop;
+    const rafId = requestAnimationFrame(() => {
+      if (gridEl.scrollTop === 0) {
+        gridEl.scrollTop = savedTop;
+      }
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [isOpen, activeSection, selectedPlayer, selectedStadio]);
+
+  const openPlayerDetail = (player: FigurinaPlayer) => {
+    if (calciatoriGridRef.current) {
+      calciatoriScrollTopRef.current = calciatoriGridRef.current.scrollTop;
+    }
+    setSelectedPlayer(player);
+  };
+
+  const openStadioDetail = (stadio: Stadio) => {
+    if (stadiGridRef.current) {
+      stadiScrollTopRef.current = stadiGridRef.current.scrollTop;
+    }
+    setSelectedStadio(stadio);
+  };
+
+  const handleBackToAlbum = () => {
+    setSelectedPlayer(null);
+    setSelectedStadio(null);
+  };
 
   // Listen for custom open events (e.g. from /cartoline redirect)
   useEffect(() => {
@@ -389,7 +434,7 @@ export function FigurinePopup() {
   // Load both datasets
   useEffect(() => {
     setLoadingPlayers(true);
-    fetch("/data/figurine_players.json?v=anticheat2")
+    fetch("/data/figurine_players.json?v=anticheat3")
       .then((r) => r.json())
       .then((data: FigurinaPlayer[]) => {
         setPlayers(data);
@@ -766,10 +811,7 @@ export function FigurinePopup() {
               <div className="flex items-center gap-2">
                 {selectedPlayer || selectedStadio ? (
                   <button
-                    onClick={() => {
-                      setSelectedPlayer(null);
-                      setSelectedStadio(null);
-                    }}
+                    onClick={handleBackToAlbum}
                     className="flex items-center gap-1 bg-white hover:bg-gray-100 text-black font-bold text-xs uppercase px-2.5 py-1.5 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
@@ -919,7 +961,13 @@ export function FigurinePopup() {
                       {RANGES.map((r, idx) => (
                         <button
                           key={r.label}
-                          onClick={() => setSelectedRangeIdx(idx)}
+                          onClick={() => {
+                            calciatoriScrollTopRef.current = 0;
+                            if (calciatoriGridRef.current) {
+                              calciatoriGridRef.current.scrollTop = 0;
+                            }
+                            setSelectedRangeIdx(idx);
+                          }}
                           className={`px-2 py-1 text-[11px] font-bold uppercase border-2 border-black transition-all cursor-pointer ${
                             selectedRangeIdx === idx
                               ? "bg-black text-white"
@@ -942,7 +990,13 @@ export function FigurinePopup() {
                       ).map((f) => (
                         <button
                           key={f.key}
-                          onClick={() => setStatusFilter(f.key)}
+                          onClick={() => {
+                            calciatoriScrollTopRef.current = 0;
+                            if (calciatoriGridRef.current) {
+                              calciatoriGridRef.current.scrollTop = 0;
+                            }
+                            setStatusFilter(f.key);
+                          }}
                           className={`px-2.5 py-0.5 text-[11px] font-bold uppercase border border-black cursor-pointer ${
                             statusFilter === f.key
                               ? "bg-amber-400 text-black"
@@ -956,7 +1010,13 @@ export function FigurinePopup() {
                   </div>
 
                   {/* Griglia di sole immagini */}
-                  <div className="flex-1 overflow-y-auto p-3 bg-gray-50">
+                  <div
+                    ref={calciatoriGridRef}
+                    onScroll={(e) => {
+                      calciatoriScrollTopRef.current = e.currentTarget.scrollTop;
+                    }}
+                    className="flex-1 overflow-y-auto p-3 bg-gray-50"
+                  >
                     {loadingPlayers ? (
                       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
                         {Array.from({ length: 15 }).map((_, i) => (
@@ -983,7 +1043,7 @@ export function FigurinePopup() {
                             key={p.player_id}
                             player={p}
                             isSolved={solvedPlayersSet.has(p.player_id)}
-                            onClick={() => setSelectedPlayer(p)}
+                            onClick={() => openPlayerDetail(p)}
                           />
                         ))}
                       </div>
@@ -1012,7 +1072,13 @@ export function FigurinePopup() {
                         return (
                           <button
                             key={c.key}
-                            onClick={() => setSelectedCampionato(c.key)}
+                            onClick={() => {
+                              stadiScrollTopRef.current = 0;
+                              if (stadiGridRef.current) {
+                                stadiGridRef.current.scrollTop = 0;
+                              }
+                              setSelectedCampionato(c.key);
+                            }}
                             className={`flex items-center gap-1.5 px-2.5 py-1 font-bold uppercase text-xs border-2 border-black transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] cursor-pointer ${
                               selectedCampionato === c.key
                                 ? "bg-black text-white"
@@ -1063,7 +1129,13 @@ export function FigurinePopup() {
                   </div>
 
                   {/* Griglia Stadi */}
-                  <div className="flex-1 overflow-y-auto p-3 bg-gray-50">
+                  <div
+                    ref={stadiGridRef}
+                    onScroll={(e) => {
+                      stadiScrollTopRef.current = e.currentTarget.scrollTop;
+                    }}
+                    className="flex-1 overflow-y-auto p-3 bg-gray-50"
+                  >
                     {loadingStadi ? (
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                         {Array.from({ length: 9 }).map((_, i) => (
@@ -1086,7 +1158,7 @@ export function FigurinePopup() {
                             key={stadio.id}
                             stadio={stadio}
                             isSolved={solvedStadiSet.has(stadio.id)}
-                            onClick={() => setSelectedStadio(stadio)}
+                            onClick={() => openStadioDetail(stadio)}
                           />
                         ))}
                       </div>
@@ -1200,7 +1272,7 @@ export function FigurinePopup() {
 
                     <div className="flex gap-2">
                       <Button
-                        onClick={() => setSelectedPlayer(null)}
+                        onClick={handleBackToAlbum}
                         className="flex-1 bg-black text-white font-bold uppercase border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
                       >
                         Torna al Raccoglitore
@@ -1546,7 +1618,7 @@ export function FigurinePopup() {
 
                     <div className="flex gap-2">
                       <Button
-                        onClick={() => setSelectedStadio(null)}
+                        onClick={handleBackToAlbum}
                         className="flex-1 bg-black text-white font-bold uppercase border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
                       >
                         Torna alle Cartoline

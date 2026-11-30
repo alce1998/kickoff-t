@@ -35,8 +35,15 @@ export function registerImageProxyRoutes(app: Express) {
         ];
         for (const candidate of localCandidates) {
           if (fs.existsSync(candidate)) {
-            res.setHeader('Access-Control-Allow-Origin', '*');
-            res.setHeader('Content-Type', mime);
+            const ext = path.extname(candidate).toLowerCase();
+            const mime =
+              ext === ".png"
+                ? "image/png"
+                : ext === ".webp"
+                  ? "image/webp"
+                  : "image/jpeg";
+            res.setHeader("Access-Control-Allow-Origin", "*");
+            res.setHeader("Content-Type", mime);
             res.send(fs.readFileSync(candidate));
             return;
           }

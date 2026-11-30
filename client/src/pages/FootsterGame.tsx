@@ -238,7 +238,7 @@ export default function FootsterGame() {
 
   // ─── Carica database ───────────────────────────────────────────────────────
   useEffect(() => {
-    fetch("/data/footster_players.0d91baeb.json?v=anticheat2")
+    fetch("/data/footster_players.0d91baeb.json?v=anticheat3")
       .then((r) => r.json())
       .then((data: FootsterPlayer[]) => {
         setDb(data);
