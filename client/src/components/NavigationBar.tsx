@@ -1,4 +1,4 @@
-import { Home, MessageSquare, Bell, ChevronDown, Trophy, Zap, Newspaper } from "lucide-react";
+import { Home, Bell, Trophy, Zap, Newspaper } from "lucide-react";
 import { useLocation } from "wouter";
 import { Button } from "./ui/button";
 import { AuthButton } from "./AuthButton";
@@ -10,10 +10,10 @@ import { SUPPORTED_LANGUAGES } from "@/i18n";
 import { useTheme } from "@/contexts/ThemeContext";
 
 interface NavigationBarProps {
-  onFeedbackClick: () => void;
+  onFeedbackClick?: () => void;
 }
 
-export function NavigationBar({ onFeedbackClick }: NavigationBarProps) {
+export function NavigationBar(_props: NavigationBarProps) {
   const [, setLocation] = useLocation();
   const { user } = useAuth();
   const { t, i18n } = useTranslation();
@@ -78,7 +78,7 @@ export function NavigationBar({ onFeedbackClick }: NavigationBarProps) {
       onMouseLeave={() => setHovered(false)}
     >
       <div className="container mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex justify-between items-center gap-2">
-        {/* Sezione Sinistra: Home, Trofei e Link FiguTrivia */}
+        {/* Sezione Sinistra: Home e Trofei */}
         <div className="flex items-center gap-1.5 sm:gap-2.5">
           {/* Pulsante Torna alla Home */}
           <Button
@@ -110,29 +110,6 @@ export function NavigationBar({ onFeedbackClick }: NavigationBarProps) {
             <Trophy className="w-4 h-4" />
             <span className="font-medium hidden sm:inline">{t('nav.trofei', 'Trofei')}</span>
           </Button>
-
-          {/* Link a FiguTrivia con lo stile dell'album/sito FiguTrivia */}
-          <a
-            href="https://figutrivia.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Vai a FiguTrivia – Album Figurine Serie A"
-            className="group flex items-center gap-1.5 sm:gap-2 bg-amber-400 hover:bg-amber-300 text-black border-2 border-black px-2 sm:px-2.5 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] transition-all select-none"
-          >
-            {/* Mini icona con la forma del sito/figurina FT */}
-            <span className="w-5 h-6 bg-black text-amber-400 border border-black flex flex-col items-center justify-center font-display font-black text-[9px] leading-none shadow-[1px_1px_0px_0px_rgba(255,255,255,0.6)] flex-shrink-0">
-              <span>FT</span>
-              <span className="w-3.5 h-[2px] bg-amber-400 mt-0.5" />
-            </span>
-            <span className="flex flex-col leading-none">
-              <span className="font-display font-black uppercase text-xs sm:text-sm tracking-tight text-black">
-                FiguTrivia
-              </span>
-              <span className="hidden md:inline text-[9px] font-bold uppercase text-black/75 tracking-wider">
-                Album Figurine
-              </span>
-            </span>
-          </a>
         </div>
 
         {/* Pulsanti a destra */}
@@ -184,22 +161,6 @@ export function NavigationBar({ onFeedbackClick }: NavigationBarProps) {
             )}
           </div>
 
-          {/* Pulsante Feedback */}
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onFeedbackClick}
-            className={`flex items-center gap-2 ${
-              isModern
-                ? 'border-gray-700 text-gray-300 hover:bg-gray-800 hover:text-green-400'
-                : 'border-pink-600 text-pink-600 hover:bg-pink-50'
-            }`}
-          >
-            <MessageSquare className="w-4 h-4" />
-            <span className="font-medium hidden sm:inline">{t('nav.feedback')}</span>
-            <span className="font-medium sm:hidden">Feedback</span>
-          </Button>
-          
           {/* Badge Notifiche */}
           {user && totalNotifications > 0 && (
             <Button
