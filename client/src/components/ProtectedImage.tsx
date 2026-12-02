@@ -35,25 +35,42 @@ const MAX_CONCURRENT = 5;
 let activeLoads = 0;
 const queue: Array<() => void> = [];
 
-function enqueueLoad(task: () => void): () => void {
+function enqueueLoad(task: (done: () => void) => void): () => void {
   let removed = false;
+  let started = false;
+  let finished = false;
+
+  const done = () => {
+    if (finished) return;
+    finished = true;
+    nextInQueue();
+  };
+
   const wrapped = () => {
     if (removed) {
-      nextInQueue();
+      done();
       return;
     }
-    task();
+    started = true;
+    task(done);
   };
+
   if (activeLoads < MAX_CONCURRENT) {
     activeLoads++;
-    task();
+    started = true;
+    task(done);
   } else {
     queue.push(wrapped);
   }
+
   return () => {
     removed = true;
-    const idx = queue.indexOf(wrapped);
-    if (idx !== -1) queue.splice(idx, 1);
+    if (!started) {
+      const idx = queue.indexOf(wrapped);
+      if (idx !== -1) queue.splice(idx, 1);
+    } else {
+      done();
+    }
   };
 }
 
@@ -148,9 +165,9 @@ export function ProtectedImage({
 
     let currentImg: HTMLImageElement | null = null;
 
-    const cancelQueue = enqueueLoad(() => {
+    const cancelQueue = enqueueLoad((done) => {
       if (cancelled) {
-        nextInQueue();
+        done();
         return;
       }
 
@@ -176,7 +193,7 @@ export function ProtectedImage({
       // Load image with retries and optional thumbnail fallback.
       const attemptLoad = (url: string, attempt: number, triedFallback: boolean) => {
         if (cancelled) {
-          nextInQueue();
+          done();
           return;
         }
 
@@ -184,7 +201,7 @@ export function ProtectedImage({
         currentImg = img;
 
         img.onload = () => {
-          nextInQueue();
+          done();
           if (cancelled) return;
           // Cache successful load (primary or fallback).
           cacheImage(url, img);
@@ -196,7 +213,7 @@ export function ProtectedImage({
 
         img.onerror = () => {
           if (cancelled) {
-            nextInQueue();
+            done();
             return;
           }
           // Retry up to 3 times for the same URL.
@@ -215,7 +232,7 @@ export function ProtectedImage({
             }
           }
           // All attempts failed – draw placeholder.
-          nextInQueue();
+          done();
           const canvas = canvasRef.current;
           if (canvas) {
             const ctx = canvas.getContext('2d');
