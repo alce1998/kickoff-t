@@ -36,14 +36,14 @@ const competitions: { value: Competition; label: string }[] = [
   { value: 'ligue-1', label: 'Ligue 1' },
 ];
 
-// Mappa squadre per campionato
+// Mappa squadre per campionato (Stagione 2026-27)
 const teamsByCompetition: Record<Competition, string[]> = {
-  'serie-a': ['Inter', 'Milan', 'Juventus', 'Roma', 'Napoli', 'Lazio', 'Fiorentina', 'Atalanta', 'Bologna', 'Torino', 'Udinese', 'Empoli', 'Cagliari', 'Genoa', 'Lecce', 'Parma', 'Como', 'Monza', 'Palermo', 'Sampdoria', 'Catania', 'Barcelona', 'Real Madrid', 'Man Utd', 'Bayern', 'Chelsea', 'Liverpool', 'Arsenal', 'PSG', 'Atletico Madrid'],
+  'serie-a': ['Inter', 'Milan', 'Juventus', 'Roma', 'Napoli', 'Lazio', 'Fiorentina', 'Atalanta', 'Bologna', 'Torino', 'Udinese', 'Cagliari', 'Genoa', 'Lecce', 'Parma', 'Como', 'Monza', 'Sassuolo', 'Venezia', 'Frosinone', 'Barcelona', 'Real Madrid', 'Man Utd', 'Bayern', 'Chelsea', 'Liverpool', 'Arsenal', 'PSG', 'Atletico Madrid'],
   'serie-b': [],
-  'premier-league': ['Arsenal', 'Liverpool', 'Man City', 'Man Utd', 'Chelsea', 'Tottenham', 'Newcastle', 'Brighton', 'Aston Villa', 'West Ham', 'Crystal Palace', 'Fulham', 'Wolves', 'Everton', 'Brentford', 'Nottingham', 'Bournemouth', 'Leicester', 'Ipswich', 'Southampton'],
-  'la-liga': ['Real Madrid', 'Barcelona', 'Atletico Madrid', 'Sevilla', 'Real Sociedad', 'Villarreal', 'Athletic Bilbao', 'Real Betis', 'Valencia', 'Celta Vigo', 'Osasuna', 'Rayo Vallecano', 'Mallorca', 'Getafe', 'Girona', 'Espanyol', 'Alaves', 'Las Palmas', 'Leganes', 'Valladolid'],
-  'bundesliga': ['Bayern', 'Dortmund', 'Lipsia', 'Leverkusen', 'Eintracht', 'Friburgo', 'Union Berlino', 'Wolfsburg', 'Stoccarda', 'Hoffenheim', 'Mainz', 'Borussia M\'gladbach', 'Colonia', 'Augsburg', 'Werder Brema', 'Bochum', 'Heidenheim', 'St. Pauli'],
-  'ligue-1': ['PSG', 'Monaco', 'Marsiglia', 'Lione', 'Lille', 'Nizza', 'Lens', 'Rennes', 'Strasburgo', 'Brest', 'Montpellier', 'Nantes', 'Reims', 'Tolosa', 'Auxerre', 'Angers', 'Le Havre', 'St Etienne'],
+  'premier-league': ['Arsenal', 'Aston Villa', 'Bournemouth', 'Brentford', 'Brighton', 'Chelsea', 'Coventry', 'Crystal Palace', 'Everton', 'Fulham', 'Hull City', 'Ipswich', 'Leeds', 'Liverpool', 'Man City', 'Man Utd', 'Newcastle', 'Nottingham', 'Sunderland', 'Tottenham'],
+  'la-liga': ['Alaves', 'Athletic Bilbao', 'Atletico Madrid', 'Barcelona', 'Celta Vigo', 'Deportivo de La Coruna', 'Elche', 'Espanyol', 'Getafe', 'Levante UD', 'Malaga', 'Osasuna', 'Racing Santander', 'Rayo Vallecano', 'Real Betis', 'Real Madrid', 'Real Sociedad', 'Sevilla', 'Valencia', 'Villarreal'],
+  'bundesliga': ['Augsburg', 'Leverkusen', 'Bayern', 'Dortmund', 'Borussia M\'gladbach', 'Eintracht', 'Friburgo', 'Amburgo', 'Hoffenheim', 'Colonia', 'Mainz', 'Paderborn', 'Lipsia', 'Schalke 04', 'Stoccarda', 'Union Berlino', 'Werder Brema'],
+  'ligue-1': ['Angers', 'Auxerre', 'Brest', 'Le Havre', 'Le Mans', 'Lens', 'Lille', 'Lorient', 'Lione', 'Marsiglia', 'Monaco', 'Nizza', 'Paris FC', 'PSG', 'Rennes', 'Strasburgo', 'Tolosa', 'Troyes'],
 };
 
 function normalizeTeamName(name: string): string {
